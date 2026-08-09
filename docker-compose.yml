@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-index-lab
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: index_lab
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_index_lab_data:/var/lib/postgresql/data
+      - ./sql:/scripts:ro
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d index_lab" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres_index_lab_data:

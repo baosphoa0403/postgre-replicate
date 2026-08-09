@@ -1,0 +1,55 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.code-workspace
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# PostgreSQL data directories (never commit)
+primary/primary_data/
+replica/replica_data/
+**/PG_VERSION
+**/pg_wal/
+**/pg_xlog/
+**/base/
+**/global/
+**/pg_commit_ts/
+**/pg_dynshmem/
+**/pg_logical/
+**/pg_multixact/
+**/pg_notify/
+**/pg_replslot/
+**/pg_serial/
+**/pg_snapshots/
+**/pg_stat/
+**/pg_stat_tmp/
+**/pg_subtrans/
+**/pg_tblspc/
+**/pg_twophase/
+**/pg_xact/
+**/postgresql.conf
+**/postgresql.auto.conf
+**/pg_hba.conf
+!primary/pg_hba.conf
+**/pg_ident.conf
+**/postmaster.opts
+**/postmaster.pid
+
+# Docker / Compose leftovers
+*.log
+docker-compose.override.yml
+
+# Temporary / backup files
+*.bak
+*.tmp
+*.sql.gz
+*.dump
+*.backup
